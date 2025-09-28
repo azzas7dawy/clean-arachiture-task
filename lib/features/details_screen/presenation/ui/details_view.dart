@@ -1,83 +1,86 @@
-import 'package:clean_arachiture/core/strings.dart';
+import 'package:clean_arachiture/core/styles.dart';
 import 'package:clean_arachiture/features/details_screen/presenation/ui/detais_view_body.dart';
+import 'package:clean_arachiture/features/details_screen/presenation/widgets/custom_bottom.dart';
+import 'package:clean_arachiture/features/details_screen/presenation/widgets/custom_bottom_bar.dart';
 import 'package:flutter/material.dart';
 
 class DetailsView extends StatelessWidget {
   const DetailsView({super.key});
-
+  static const String id = 'details_view';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color(0xff2C1E51),
+        backgroundColor: Color.fromARGB(255, 93, 70, 158),
       body: Column(
         children: [
           SizedBox(
-            height: 680,
+            height: 450,
             child: Center(
               child: DemonSlayerLogo(),
               
             ),
           ),
 SizedBox(height: 20,),
-          SizedBox(
-            // height:690,
-            child: Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  ElevatedButton(onPressed: (){}, child: Text("Button 1")),
-                  ElevatedButton(onPressed: (){}, child: Text("Button 2")),
-                  ElevatedButton(onPressed: (){}, child: Text("Button 3")),
-                ],
-              ),
-              Divider( color: Colors.white, thickness: 2, ),
-              Row(children: [
-                Row(children: [
-                  Icon(Icons.remove_red_eye, color: Colors.amber,),
-                  Text('4M  Views', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),),
-                ],),
-                Spacer(),
-                Row(children: [
-                  Icon(Icons.thumb_up, color: Colors.amber,),
-                  Text('4M  Likes', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),),
-                ],)
-              ],),
-              Row(children: [
-                Row(children: [
-                  Icon(Icons.comment, color: Colors.amber,),
-                  Text('4M  Comments', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),),
-                ],),
-              
-              ],),
-                 Divider( color: Colors.white, thickness: 2, ),
-                 Text('Description', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),),
-                 SizedBox(height: 10,),
-                 Row(children: [
-                  ElevatedButton(
-                    onPressed: (){},
-                    child: Text("Preview"),
-                    style: ButtonStyle(
-                      minimumSize: WidgetStatePropertyAll(Size(150, 50)),
-                      backgroundColor: WidgetStatePropertyAll(Color(0xff2C1E51),),
-                      shadowColor: WidgetStatePropertyAll(Color(0xff2C1E51)),
+          Flexible(
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+              Row(
+  mainAxisAlignment: MainAxisAlignment.spaceEvenly, 
+  children: const [
+    CustomButtom(text: 'Dark Fantasy', buttonSize: 38),
+    CustomButtom(text: 'Action', buttonSize: 38),
+    CustomButtom(text: 'Adventure', buttonSize: 38),
+  ],
+),
+                Divider( color: Colors.grey, thickness: 2, ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.remove_red_eye, color: Colors.grey),
+                          SizedBox(width: 5),
+                          Text('4M Views', style: AppStyles.subHeadingStyle.copyWith(color: Colors.grey),),
+                        ],
                       ),
+                      Row(
+                        children: [
+                          Icon(Icons.thumb_up, color: Colors.grey),
+                          SizedBox(width: 5),
+                          Text('4M Likes', style: AppStyles.subHeadingStyle.copyWith(color: Colors.grey),),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Icon(Icons.comment, color: Colors.grey),
+                          SizedBox(width: 5),
+                          Text('2K Comments', style: AppStyles.subHeadingStyle.copyWith(color: Colors.grey),),
+                        ],
+                      ),
+                    ],
                   ),
-                  Spacer(),
-                  ElevatedButton(onPressed: (){}, child: Text('Watch Now'),
-                    style: ButtonStyle(
-                      minimumSize: WidgetStatePropertyAll(Size(150, 50)),
-                       backgroundColor: WidgetStatePropertyAll(Color(0xff2C1E51),),
-                      shadowColor: WidgetStatePropertyAll(Color(0xff2C1E51)),
-                       
-                      )),
-                  
-                  ],),
+                )
+,
               
-                ],
-              ),
+                Divider( color: Colors.grey, thickness: 2, ),
+                // ExpandableTextCustom(),
+                // SizedBox(height: 10,),
+                Padding(
+                  padding: const EdgeInsets.all(3.0),
+                  child: Row(
+                    children: [
+                      Icon(Icons.description, color: const Color.fromARGB(255, 208, 46, 28),),
+                      Text('Kimetsu no Yaiba follows', 
+                      style: TextStyle(color: Colors.white, fontSize: 12,),),
+                    ],
+                  ),
+                ),
+        CustomBottomBar()
+              ],
             ),
           )
         ],),      
@@ -89,3 +92,4 @@ SizedBox(height: 20,),
     );
   }
 }
+

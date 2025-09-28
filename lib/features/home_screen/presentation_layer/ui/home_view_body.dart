@@ -1,5 +1,6 @@
 import 'package:clean_arachiture/core/strings.dart';
 import 'package:clean_arachiture/core/styles.dart';
+import 'package:clean_arachiture/features/details_screen/presenation/ui/details_view.dart';
 import 'package:clean_arachiture/features/home_screen/presentation_layer/widgets/buttom_custom_widget.dart';
 import 'package:clean_arachiture/features/home_screen/presentation_layer/widgets/card_custom_widget.dart';
 import 'package:flutter/material.dart';
@@ -70,12 +71,17 @@ class _HomeViewBodyState extends State<HomeViewBody> {
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
-                      AnimeCard(
-                        imagePath: AppImages.card1,
-                        rating: 0.6,
-                        onStarPressed: () {},
-                        title: 'Detective Conan',
-                        subTitle: 'Mystery',
+                      GestureDetector(
+                        onTap: () {
+          Navigator.pushNamed(context, DetailsView.id);
+                        },
+                        child: AnimeCard(
+                          imagePath: AppImages.card1,
+                          rating: 0.6,
+                          onStarPressed: () {},
+                          title: 'Detective Conan',
+                          subTitle: 'Mystery',
+                        ),
                       ),
                       const SizedBox(width: 7),
                       AnimeCard(

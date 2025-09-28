@@ -1,5 +1,7 @@
 
 import 'package:clean_arachiture/features/details_screen/presenation/ui/details_view.dart';
+import 'package:clean_arachiture/features/home_screen/presentation_layer/ui/home_view.dart';
+import 'package:clean_arachiture/features/upgrade_screen/persentaion/ui/upgrade.dart';
 import 'package:flutter/material.dart';
 
 
@@ -16,9 +18,15 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      
-      home:DetailsView(),
+      // UpgradePlanPage(),
+      //DetailsView(),
       //HomeView(),
+      initialRoute: HomeView.id, 
+      routes: {
+        DetailsView.id: (context) =>  DetailsView(),
+        UpgradePlanPage.id: (context) =>  UpgradePlanPage(),
+        HomeView.id: (context) => HomeView(),
+      }
     );
   }
 }
